@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nilesh Kumar Rajwade — Electric Mobility &amp; Battery Modeling</title>
+
+  <!-- Search / SEO Metadata (Searchable by Name) -->
+  <meta name="author" content="Nilesh Kumar Rajwade" />
+  <meta name="keywords" content="Nilesh Kumar Rajwade, IIT Delhi, Electric Mobility, Battery Modeling, COMSOL BTMS, 2-RC ECM, PyBaMM, NMC, NCA, LFP, EV Thermal Management" />
+  <meta name="description" content="Nilesh Kumar Rajwade — M.Tech in Electric Mobility at IIT Delhi. Research in Li-ion battery electro-thermal modeling, COMSOL BTMS, 2-RC ECM, OCV-SOC characterization, hybrid powertrain analysis, and ML diagnostics." />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nileshkrrajwade-ev.github.io/" />
+  <meta property="og:title" content="Nilesh Kumar Rajwade — Electric Mobility &amp; Battery Modeling" />
+  <meta property="og:description" content="M.Tech in Electric Mobility (IIT Delhi). Battery Thermal Management (COMSOL 6.3), 2-RC ECM (MATLAB/Simulink), Li-ion Cell Characterization (NMC/NCA/LFP), and ML Diagnostics." />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Nilesh Kumar Rajwade",
+      "url": "https://nileshkrrajwade-ev.github.io/",
+      "jobTitle": "M.Tech Scholar in Electric Mobility",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Indian Institute of Technology Delhi"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/nileshkrrajwade",
+        "https://github.com/nileshkrrajwade-ev"
+      ]
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <canvas id="ev-battery-canvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       HERO SECTION
+       ====================================================================== -->
+  <section class="hero">
+
+    <div class="hero-left">
+      <p class="hero-kicker">IIT Delhi • CART (2025CTE2572)</p>
+      <h1 class="hero-name">
+        <span id="typewriter-name"></span><span id="cursor-name" class="blinking-cursor">|</span>
+      </h1>
+      <p class="hero-subtitle">
+        <span id="typewriter-title"></span><span id="cursor-title" class="blinking-cursor" style="display: none;">|</span>
+      </p>
+
+      <div class="hero-tags">
+        <span class="hero-tag">BTMS &amp; COMSOL CHT/CFD</span>
+        <span class="hero-tag">PyBaMM &amp; 2-RC ECM</span>
+        <span class="hero-tag">NMC / NCA / LFP</span>
+        <span class="hero-tag">AI/ML Diagnostics</span>
+        <span class="hero-tag">Hybrid EV Powertrain</span>
+      </div>
+
+      <div class="hero-contacts">
+        <a href="mailto:nileshkrajwade@gmail.com" class="hero-contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>nileshkrajwade@gmail.com</span>
+        </a>
+        <a href="tel:+919753755250" class="hero-contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>+91 9753755250</span>
+        </a>
+        <a href="https://www.linkedin.com/in/nileshkrrajwade" target="_blank" rel="noopener noreferrer" class="hero-contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect width="4" height="12" x="2" y="9" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+          <span>linkedin.com/in/nileshkrrajwade</span>
+        </a>
+        <a href="https://github.com/nileshkrrajwade-ev/EV-Battery-Modeling-Research" target="_blank" rel="noopener noreferrer" class="hero-contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+          <span>github.com/nileshkrrajwade-ev</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- HERO RIGHT: EV HYBRID VEHICLE + LI-ION PACK + LIVE CHARGE/DISCHARGE HUD -->
+    <div class="hero-right">
+      <div class="hero-fade"></div>
+      <div class="ev-hud" aria-label="EV Hybrid Powertrain and Live Battery Charge-Discharge Telemetry">
+        <div class="ev-hud-header">
+          <span>EV / HEV Electro-Thermal Twin</span>
+          <span class="ev-status-pill"><span class="ev-status-dot"></span><span id="hud-mode">CC CHARGE (1.0C)</span></span>
+        </div>
+
+        <!-- Hybrid EV Vehicle + Battery + 2-RC Powertrain SVG Graphic -->
+        <div class="ev-svg-wrap">
+          <svg viewBox="0 0 640 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ground Line -->
+            <line x1="25" y1="186" x2="615" y2="186" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+
+            <!-- Hybrid EV Vehicle Silhouette -->
+            <path d="M72 152 L92 108 Q106 86 138 82 L255 76 Q315 74 378 96 L454 114 Q492 122 502 146 L502 162 L462 162 M116 162 L64 162 L64 152 Z"
+              stroke="#00e5ff" stroke-width="2" fill="rgba(0, 229, 255, 0.04)" stroke-linejoin="round" />
+            <!-- Cabin Windows -->
+            <path d="M132 106 L154 87 L248 84 L298 106 Z" stroke="rgba(255,255,255,0.28)" stroke-width="1.3" fill="rgba(0,229,255,0.06)" />
+            <line x1="214" y1="85" x2="214" y2="106" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" />
+
+            <!-- Wheels -->
+            <circle cx="152" cy="162" r="24" stroke="#fff" stroke-width="2" fill="#06090e" />
+            <circle cx="152" cy="162" r="10" stroke="#00e5ff" stroke-width="1.5" />
+            <circle cx="422" cy="162" r="24" stroke="#fff" stroke-width="2" fill="#06090e" />
+            <circle cx="422" cy="162" r="10" stroke="#00e5ff" stroke-width="1.5" />
+
+            <!-- Underbody HV Li-Ion Battery Pack -->
+            <rect x="200" y="136" width="176" height="28" rx="4" stroke="#34d399" stroke-width="1.8" fill="rgba(52, 211, 153, 0.12)" />
+            <g fill="#34d399" opacity="0.85">
+              <rect x="208" y="142" width="12" height="16" rx="2" />
+              <rect x="225" y="142" width="12" height="16" rx="2" />
+              <rect x="242" y="142" width="12" height="16" rx="2" />
+              <rect x="259" y="142" width="12" height="16" rx="2" />
+              <rect x="276" y="142" width="12" height="16" rx="2" />
+              <rect x="293" y="142" width="12" height="16" rx="2" />
+              <rect x="310" y="142" width="12" height="16" rx="2" />
+              <rect x="327" y="142" width="12" height="16" rx="2" />
+              <rect x="344" y="142" width="12" height="16" rx="2" />
+            </g>
+            <text x="288" y="177" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9">LI-ION PACK (NMC / NCA / LFP)</text>
+
+            <!-- Hybrid ICE / Generator & Traction Inverter/Motor -->
+            <rect x="394" y="114" width="56" height="26" rx="4" stroke="#fbbf24" stroke-width="1.4" fill="rgba(251, 191, 36, 0.08)" />
+            <text x="422" y="130" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="8.5">ICE / GEN</text>
+
+            <rect x="122" y="114" width="60" height="26" rx="4" stroke="#00e5ff" stroke-width="1.4" fill="rgba(0, 229, 255, 0.08)" />
+            <text x="152" y="130" text-anchor="middle" fill="#00e5ff" font-family="monospace" font-size="8.5">EM + INV</text>
+
+            <!-- Energy Flow Lines -->
+            <path id="drive-flow-line" class="hud-flow-line" d="M200 144 L152 144 L152 140" stroke="#00e5ff" stroke-width="2" />
+            <path id="regen-flow-line" class="hud-flow-line regen" d="M394 127 L376 127 L376 144" stroke="#34d399" stroke-width="2" />
+
+            <!-- Right-Side 2-RC Equivalent Circuit Diagram -->
+            <g transform="translate(524, 34)">
+              <rect x="0" y="0" width="106" height="146" rx="8" stroke="rgba(255,255,255,0.14)" fill="rgba(0,0,0,0.45)" />
+              <text x="53" y="17" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="8.5">2-RC ECM + OCV</text>
+              <circle cx="24" cy="76" r="11" stroke="#00e5ff" stroke-width="1.4" />
+              <text x="24" y="79" text-anchor="middle" fill="#00e5ff" font-family="monospace" font-size="8">OCV</text>
+              <line x1="24" y1="65" x2="24" y2="38" stroke="#9ca3af" stroke-width="1.3" />
+              <line x1="24" y1="38" x2="40" y2="38" stroke="#9ca3af" stroke-width="1.3" />
+              <rect x="40" y="33" width="18" height="10" stroke="#fbbf24" stroke-width="1.2" />
+              <text x="49" y="29" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="7.5">R0</text>
+              <line x1="58" y1="38" x2="68" y2="38" stroke="#9ca3af" stroke-width="1.3" />
+              <rect x="68" y="29" width="22" height="18" stroke="#34d399" stroke-width="1.2" />
+              <text x="79" y="41" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="7.5">RC1</text>
+              <line x1="79" y1="47" x2="79" y2="68" stroke="#9ca3af" stroke-width="1.3" />
+              <rect x="68" y="68" width="22" height="18" stroke="#34d399" stroke-width="1.2" />
+              <text x="79" y="80" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="7.5">RC2</text>
+              <line x1="79" y1="86" x2="79" y2="112" stroke="#9ca3af" stroke-width="1.3" />
+              <line x1="79" y1="112" x2="24" y2="112" stroke="#9ca3af" stroke-width="1.3" />
+              <line x1="24" y1="112" x2="24" y2="87" stroke="#9ca3af" stroke-width="1.3" />
+              <text x="53" y="132" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="7.5">Vt = OCV - I·Z(t)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Live Charge/Discharge & Thermal Curve + Cell Readouts -->
+        <div class="ev-telemetry-grid">
+          <div class="telemetry-panel">
+            <div class="telemetry-title">
+              <span>Charge / Discharge Cycle</span>
+              <span class="live-mode">Vt (Cyan) • Tmax (Amber)</span>
+            </div>
+            <canvas id="cycle-hud-canvas"></canvas>
+          </div>
+          <div class="telemetry-panel">
+            <div class="telemetry-title">
+              <span>Module Telemetry</span>
+              <span>3×3 18650</span>
+            </div>
+            <div class="cell-metrics">
+              <div class="metric-box">
+                <div class="metric-label">SOC</div>
+                <div class="metric-val green" id="hud-soc">68%</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Terminal V</div>
+                <div class="metric-val cyan" id="hud-volt">3.84 V</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">C-Rate</div>
+                <div class="metric-val" id="hud-crate">+1.0 C</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Peak Temp</div>
+                <div class="metric-val amber" id="hud-temp">31.2 °C</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="read-more-btn" onclick="document.getElementById('content-section').scrollIntoView({behavior:'smooth'})">
+      <span class="read-more-text">Explore Research</span>
+      <svg class="read-more-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  </section>
+
+  <!-- ======================================================================
+       CONTENT SECTION
+       ====================================================================== -->
+  <section class="content-section" id="content-section">
+    <div class="content-container">
+
+      <!-- ROW 1: THESIS & PROJECTS -->
+      <div class="projects-section">
+        <h2 class="column-heading">Thesis &amp; Engineering Projects</h2>
+
+        <div class="card-grid">
+
+          <!-- Card 1: M.Tech Thesis -->
+          <div class="card">
+            <a href="./assets/reports/MTech_Part_I_endterm_Report_2025CTE2572.docx" target="_blank" rel="noopener noreferrer" class="project-link">
+              M.Tech Thesis: Experimental Characterisation &amp; Temperature-Sensitive Voltage Hysteresis Modelling of Li-Ion Batteries
+            </a>
+            <p class="date-tag">Ongoing • Phase 1 Complete (50%)</p>
+            <p class="guide-line">Supervisors: Prof. Husain Kanchwala &amp; Prof. Saurabh Saxena, IIT Delhi</p>
+            <p class="body-text">
+              Investigating temperature-dependent voltage hysteresis, OCV–SOC characteristics, parameter identification, and model validation across operating regimes for lithium-ion cells.
+            </p>
+            <div class="card-links">
+              <a href="./assets/reports/MTech_Part_I_endterm_Report_2025CTE2572.docx" target="_blank" rel="noopener noreferrer" class="chip-link">Part-I Report (.docx)</a>
+              <a href="./assets/reports/MTP_Part_I_end_term_Final_2025CTE2572.pptx" target="_blank" rel="noopener noreferrer" class="chip-link">Slides (.pptx)</a>
+            </div>
+          </div>
+
+          <!-- Card 2: COMSOL 3D Thermal & CFD -->
+          <div class="card">
+            <a href="./assets/reports/3x3_LiIon_BTMS_Comprehensive_Technical_Report.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+              COMSOL-Based 3D Thermal &amp; CFD Modelling of 3×3 18650 Li-Ion Battery Module
+            </a>
+            <p class="date-tag">August 2026</p>
+            <p class="guide-line">Guidance: Prof. Saurabh Saxena, CART, IIT Delhi</p>
+            <div class="thumb-frame">
+              <img src="./assets/images/Fig11_COMSOL_Combined_Velocity_Temp_3D.png" alt="COMSOL 3D Velocity and Temperature Distribution" loading="lazy" />
+            </div>
+            <p class="body-text">
+              Reproduced and extended a 3D Conjugate Heat Transfer (CHT) &amp; CFD model in COMSOL 6.3. Automated mesh-independence, C-rate, inlet velocity, cell-spacing, and HTC parametric sweeps via COMSOL Java API scripts to optimize T<sub>max</sub>, ΔT, and pumping power.
+            </p>
+            <div class="card-links">
+              <a href="./assets/reports/3x3_LiIon_BTMS_Comprehensive_Technical_Report.pdf" target="_blank" rel="noopener noreferrer" class="chip-link">Technical Report</a>
+              <a href="./assets/reports/COMSOL%20Conference%20Paper%20Version1.2.pdf" target="_blank" rel="noopener noreferrer" class="chip-link">Conference Paper</a>
+              <a href="./assets/reports/3x3_LiIon_BTMS_Presentation.pptx" target="_blank" rel="noopener noreferrer" class="chip-link">Slides</a>
+            </div>
+          </div>
+
+          <!-- Card 3: ML Fault Diagnosis -->
+          <div class="card">
+            <a href="./assets/reports/ML_Fault_Diagnosis_Report.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+              Machine Learning-Based Fault Diagnosis &amp; Condition Monitoring
+            </a>
+            <p class="date-tag">April 2026</p>
+            <p class="guide-line">Guide: Prof. Saurabh Saxena, IIT Delhi</p>
+            <p class="body-text">
+              Engineered an end-to-end Python ML pipeline covering signal preprocessing, feature extraction, Principal Component Analysis (PCA), and Random Forest / KNN classification, achieving <strong>90% test accuracy</strong>.
+            </p>
+            <div class="card-links">
+              <a href="./assets/reports/ML_Fault_Diagnosis_Report.pdf" target="_blank" rel="noopener noreferrer" class="chip-link">Project Report (.pdf)</a>
+            </div>
+          </div>
+
+          <!-- Card 4: C-Rate Thermal Response -->
+          <div class="card">
+            <a href="./assets/reports/C_Rate_Thermal_Response_NMC_NCA.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+              C-Rate Impact on Li-Ion Capacity &amp; Thermal Response (NMC &amp; NCA)
+            </a>
+            <p class="date-tag">April 2026</p>
+            <p class="guide-line">Guide: Prof. Vipin Kumar, IIT Delhi</p>
+            <p class="body-text">
+              Evaluated NMC and NCA Li-ion cell behaviour under 0.2C–3C discharge rates via electro-thermal analysis, quantifying surface temperature rise (I²R Joule heating), capacity fade, and internal resistance trends.
+            </p>
+            <div class="card-links">
+              <a href="./assets/reports/C_Rate_Thermal_Response_NMC_NCA.pdf" target="_blank" rel="noopener noreferrer" class="chip-link">Report (.pdf)</a>
+            </div>
+          </div>
+
+          <!-- Card 5: OCV-SOC Characterization -->
+          <div class="card">
+            <a href="./assets/reports/OCV_SOC_Characterization_18650.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+              OCV–SOC Characterization of Li-Ion Cells (INR 18650-20R)
+            </a>
+            <p class="date-tag">September 2025</p>
+            <p class="guide-line">Guide: Prof. Saurabh Saxena, IIT Delhi</p>
+            <p class="body-text">
+              Analyzed Open-Circuit Voltage vs. State-of-Charge characteristics using low-current (C/20) and pulse-current test protocols at 25°C vs. 45°C to evaluate hysteresis and thermal capacity degradation.
+            </p>
+            <div class="card-links">
+              <a href="./assets/reports/OCV_SOC_Characterization_18650.pdf" target="_blank" rel="noopener noreferrer" class="chip-link">Report (.pdf)</a>
+            </div>
+          </div>
+
+          <!-- Card 6: Hybrid EV Powertrain -->
+          <div class="card">
+            <a href="./assets/reports/Hybrid%20Vehicle%20Powertrain%20Characterization%20and%20Energy%20Analysis%20(CTP-7002).pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+              Hybrid EV Powertrain Characterisation &amp; Energy Analysis
+            </a>
+            <p class="date-tag">October 2025</p>
+            <p class="guide-line">Guide: Prof. Krishna Raj, IIT Delhi (CTP-7002)</p>
+            <p class="body-text">
+              Evaluated hybrid powertrain speed–torque curves, Brake-Specific Fuel Consumption (BSFC), efficiency maps, and power split from experimental data to derive EV/HEV energy optimization strategies.
+            </p>
+            <div class="card-links">
+              <a href="./assets/reports/Hybrid%20Vehicle%20Powertrain%20Characterization%20and%20Energy%20Analysis%20(CTP-7002).pdf" target="_blank" rel="noopener noreferrer" class="chip-link">Analysis Report (.pdf)</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ROW 2: EDUCATION | EXPERIENCE & INTERNSHIP | TECHNICAL SKILLS -->
+      <div class="card-row-3">
+
+        <!-- Education Column -->
+        <div class="card-column">
+          <h2 class="column-heading">Education</h2>
+          <div class="card">
+            <span class="project-link">Indian Institute of Technology (IIT) Delhi</span>
+            <p class="date-tag">M.Tech in Electric Mobility • CGPA: 7.97</p>
+            <p class="body-text">Centre for Automotive Research and Tribology (CART). Focus on Li-ion battery modeling, electro-thermal simulation, diagnostics, and EV powertrain engineering.</p>
+          </div>
+          <div class="card">
+            <span class="project-link">The ICFAI University, Raipur</span>
+            <p class="date-tag">B.Tech (Mechanical Engineering) • 2016 • GPA: 7.8</p>
+            <p class="body-text">Undergraduate engineering foundation in thermal systems, mechanical design, and energy efficiency.</p>
+          </div>
+          <div class="card">
+            <span class="project-link">CGBSE Board</span>
+            <p class="date-tag">Class XII (2012): 59% • Class X (2010): 62%</p>
+            <p class="body-text">S. S. M. H. S. School Manendragarh &amp; S. S. M. H. School Sarbhoka.</p>
+          </div>
+        </div>
+
+        <!-- Experience & Internship Column -->
+        <div class="card-column">
+          <h2 class="column-heading">Internship &amp; Experience</h2>
+          <div class="card">
+            <a href="./assets/reports/Nilesh_Internship_Report_IOCL.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+              IOCL R&amp;D Centre, Faridabad — Auto Research Dept.
+            </a>
+            <p class="date-tag">Industrial Trainee • Jun 2026 – Aug 2026</p>
+            <p class="body-text">Developed and validated a <strong>MATLAB/Simulink 2-RC Equivalent Circuit Model (ECM)</strong> workflow for Li-ion battery pack applications (certified project on NMC battery pack), focusing on RC parameter identification and dynamic voltage response.</p>
+            <div class="card-links">
+              <a href="./assets/reports/Nilesh_Internship_Report_IOCL.pdf" target="_blank" rel="noopener noreferrer" class="chip-link">Internship Report (.pdf)</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="project-link">V Access India Pvt. Ltd., IMT Manesar</span>
+            <p class="date-tag">Quality &amp; Engineer Dept. • Jan 2021 – Sep 2024</p>
+            <p class="body-text">Led CAPA and process-improvement initiatives; executed Root Cause Analysis (5-Why, Fishbone, Pareto) for dimensional and visual defect reduction.</p>
+          </div>
+          <div class="card">
+            <span class="project-link">SAIL Bhilai Steel Plant &amp; CAD Instruction</span>
+            <p class="date-tag">2014 – 2017</p>
+            <p class="body-text">Completed project-based training on <em>Operation of Hot Blast Stoves</em> at SAIL Bhilai (Feb–Aug 2016, rated <strong>Excellent</strong>) and vocational training (Sep 2014, rated <strong>Very Good</strong>); delivered CAD training in AutoCAD, Creo (Pro/E), and SolidWorks (2016–2017).</p>
+          </div>
+        </div>
+
+        <!-- Skills & Coursework Column -->
+        <div class="card-column">
+          <h2 class="column-heading">Technical Skills</h2>
+          <div class="card skills-card">
+            <div class="skill-group">
+              <p class="skill-label">Battery Modeling &amp; Electrochemistry</p>
+              <p class="skill-value">PyBaMM | MATLAB/Simulink | 2-RC ECM | Voltage Hysteresis | SOC &amp; SOH Estimation | EIS | NMC / NCA / LFP Characterization</p>
+            </div>
+            <div class="skill-group">
+              <p class="skill-label">Simulation, CFD &amp; CAD</p>
+              <p class="skill-value">COMSOL Multiphysics 6.3 (CHT &amp; CFD) | COMSOL Java API | AutoCAD | Creo (Pro/E) | SolidWorks</p>
+            </div>
+            <div class="skill-group">
+              <p class="skill-label">Programming &amp; AI/ML</p>
+              <p class="skill-value">Python (NumPy, Pandas, Matplotlib, Scikit-learn) | MATLAB | PCA | Random Forest &amp; KNN | Deep Learning</p>
+            </div>
+            <div class="skill-group">
+              <p class="skill-label">IIT Delhi Courses &amp; Areas of Interest</p>
+              <p class="skill-value">Applied ML for EV Diagnostics &amp; Prognostics | Battery Storage | Batteries for EVs | Vehicle Propulsion &amp; Transmissions | Materials for EVs | Energy Storage | Hydrogen Fuel-Cell &amp; Battery Safety</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROW 3: ACHIEVEMENTS & CERTIFICATIONS | PUBLICATIONS & SPORTS/HOBBIES | CONTACT -->
+      <div class="card-row-3">
+
+        <!-- Achievements & Certifications Column -->
+        <div class="card-column">
+          <h2 class="column-heading">Achievements &amp; Conferences</h2>
+          <div class="card ach-card">
+            <div class="achievement">
+              <span class="ach-num">01</span>
+              <p class="ach-text">Rated <strong>"Excellent"</strong> at <strong>SAIL Bhilai Steel Plant</strong> during 6-month project training on <em>Operation of Hot Blast Stoves</em> (2016), and <strong>"Very Good"</strong> in vocational training (2014).</p>
+            </div>
+            <div class="achievement">
+              <span class="ach-num">02</span>
+              <p class="ach-text">Member &amp; Participant (<code>STM742</code>), <strong>102nd Indian Science Congress</strong>, held at the University of Mumbai (Jan 2015).</p>
+            </div>
+            <div class="achievement">
+              <span class="ach-num">03</span>
+              <p class="ach-text">Participant, <strong>31st National Convention of Mechanical Engineers &amp; National Seminar on Renewable Energy Sources</strong> — The Institution of Engineers (India), Bangalore (Sep 2015).</p>
+            </div>
+            <div class="achievement">
+              <span class="ach-num">04</span>
+              <p class="ach-text">Participated in <strong>ICRTSE-2016</strong> (Govt. V.Y.T. PG Auto. College, Durg &amp; IRD India, Jan 2016) and National Conference on <em>Innovation in Engineering</em> (JKIE Bilaspur &amp; CCOST Raipur, Feb 2015).</p>
+            </div>
+            <div class="achievement">
+              <span class="ach-num">05</span>
+              <p class="ach-text"><strong>Saakshar Bharat Volunteer Instructor (Prashansa-Patra):</strong> Felicitated by Gram Panchayat Lok Shiksha Samiti (Koriya, C.G.) for community service teaching literacy skills.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publications & Beyond Engineering Column -->
+        <div class="card-column">
+          <h2 class="column-heading">Publications &amp; Interests</h2>
+          <div class="card ach-card">
+            <div class="achievement">
+              <span class="ach-num">01</span>
+              <p class="ach-text">
+                <a href="./assets/reports/Study%20of%20a4-Stroke%20S.I.%20Engine%20Performance.pdf" target="_blank" rel="noopener noreferrer">
+                  Study of a 4-Stroke S.I. Engine Performance Using Gasoline &amp; Hydrogen Fuel
+                </a> — <em>Advance Physics Letter, 2015</em>
+              </p>
+            </div>
+            <div class="achievement">
+              <span class="ach-num">02</span>
+              <p class="ach-text">
+                <a href="./assets/reports/Estimation%20of%20CO2%20Saving%20From%20Household.pdf" target="_blank" rel="noopener noreferrer">
+                  Estimation of CO<sub>2</sub> Saving From Household Appliances Assisted With Solar Technology
+                </a> — <em>Advance Physics Letter, 2015</em>
+              </p>
+            </div>
+            <div class="achievement">
+              <span class="ach-num">03</span>
+              <p class="ach-text">
+                <a href="./assets/reports/IJESIT201406_16%20Increasing%20Pollution%20in%20Raipur%20Mechanization%20and%20Urbanization.pdf" target="_blank" rel="noopener noreferrer">
+                  Increasing Pollution Status in Raipur City Due To Mechanization and Urbanisation
+                </a> — <em>IJESIT, Vol. 3, Issue 6, Nov 2014 (Certificate of Publication)</em>
+              </p>
+            </div>
+            <div class="achievement">
+              <span class="ach-num">04</span>
+              <p class="ach-text">
+                <strong>Sports:</strong> Football, Badminton, Cricket, Tennis
+              </p>
+            </div>
+            <div class="achievement">
+              <span class="ach-num">05</span>
+              <p class="ach-text">
+                <strong>Hobbies &amp; Interests:</strong> Yoga, reading novels &amp; exploring emerging technologies, photography, and trekking.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="card-column">
+          <h2 class="column-heading">Contact</h2>
+          <div class="card contact-card">
+            <p class="body-text" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.9rem; margin-bottom: 0.2rem;">
+              Open to R&amp;D opportunities in battery electro-thermal modeling, BMS / ECM algorithm development, EV thermal management, and AI-driven battery diagnostics. Let's connect!
+            </p>
+            <div class="contact-row">
+              <p class="contact-label">Email</p>
+              <a href="mailto:nileshkrajwade@gmail.com" class="contact-value">nileshkrajwade@gmail.com</a>
+            </div>
+            <div class="contact-row">
+              <p class="contact-label">Phone</p>
+              <a href="tel:+919753755250" class="contact-value">+91 9753755250</a>
+            </div>
+            <div class="contact-row">
+              <p class="contact-label">LinkedIn</p>
+              <a href="https://www.linkedin.com/in/nileshkrrajwade" target="_blank" rel="noopener noreferrer" class="contact-value">linkedin.com/in/nileshkrrajwade</a>
+            </div>
+            <div class="contact-row">
+              <p class="contact-label">GitHub</p>
+              <a href="https://github.com/nileshkrrajwade-ev" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/nileshkrrajwade-ev</a>
+            </div>
+            <div class="contact-row">
+              <p class="contact-label">Research Repo</p>
+              <a href="https://github.com/nileshkrrajwade-ev/EV-Battery-Modeling-Research" target="_blank" rel="noopener noreferrer" class="contact-value">EV-Battery-Modeling-Research</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER RIBBON -->
+  <div class="footer-ribbon">
+    <div>Last Updated: <span id="update-date"></span></div>
+    <div>Nilesh Kumar Rajwade • Electric Mobility, IIT Delhi</div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/ev-battery-bg.js"></script>
+</body>
+
+</html>
